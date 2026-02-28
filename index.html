@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitFlow - Premium Habit Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #dfe9f3, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 70%;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #7f5af0;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+li:hover {
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HabitFlow</h1>
+    <input type="text" id="habitInput" placeholder="Enter new habit">
+    <button onclick="addHabit()">Add</button>
+    <ul id="habitList"></ul>
+</div>
+
+<script>
+function addHabit() {
+    const input = document.getElementById("habitInput");
+    const list = document.getElementById("habitList");
+
+    if(input.value.trim() !== "") {
+        const li = document.createElement("li");
+        li.textContent = input.value;
+        li.onclick = () => li.style.textDecoration = "line-through";
+        list.appendChild(li);
+        input.value = "";
+    }
+}
+</script>
+
+</body>
+</html>  
